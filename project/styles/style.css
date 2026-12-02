@@ -1,3 +1,9 @@
+*,
+*::before,
+::after {
+    box-sizing: border-box;
+}
+
 body {
     max-width: 1200px;
     margin: 0 auto;
@@ -34,7 +40,7 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    color: #1d3557;
+    color: white;
     font-weight: bold;
 }
 
@@ -90,11 +96,53 @@ header {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .course-preview {
     background-color: white;
-    padding-bottom: 30px;
-    margin: 25px;
+    padding: 30px;
+    margin-top: 25px;
     border-radius: 10px;
+}
+
+.course-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.course-card {
+    background-color: #f5f7fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.course-card h3 {
+    color: #1d3557;
+    margin-bottom: 10px;
+}
+
+.enrolment-call {
+    background-color: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.enrolment-call h2 {
+    color: #1d3557;
+    margin-bottom: 15px;
+}
+
+footer {
+    background-color: #1d3557;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
 }
