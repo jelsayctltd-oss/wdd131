@@ -59,3 +59,35 @@ header {
     font-weight: bold;
     border-radius: 5px;
 }
+
+.hero-button:hover {
+    background-color: #e76f51;
+    color: white;
+}
+
+.about {
+    background-color: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+.why-choose-us {
+    background-color: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+.benefit {
+    background-color: #f5f7fa;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
