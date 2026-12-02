@@ -133,6 +133,7 @@ header {
     background-color: #f5f7fa;
     padding: 20px;
     border-radius: 8px;
+    line-height: 1.6;
 }
 
 .course-card h3 {
@@ -146,6 +147,7 @@ header {
     margin-top: 25px;
     border-radius: 10px;
     text-align: center;
+    line-height: 1.7;
 }
 
 .enrolment-call h2 {
@@ -184,4 +186,19 @@ footer {
     nav {
         padding: 20px;
     }
+}
+
+.course-card:hover {
+    background-color: #e8eef5;
+    transform: translateY(-5px);
+    transition: 0.3s ease;
+}
+
+.course-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
