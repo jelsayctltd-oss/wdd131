@@ -44,6 +44,18 @@ nav a {
     font-weight: bold;
 }
 
+nav a:hover,
+nav a.active {
+    color: #f4a261;
+}
+
+nav {
+    background-color: #1d3557;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
 header {
     margin-bottom: 30px;
 }
@@ -76,6 +88,7 @@ header {
     padding: 30px;
     margin-top: 25px;
     border-radius: 10px;
+    line-height: 1.7;
 }
 
 .why-choose-us {
@@ -83,6 +96,7 @@ header {
     padding: 30px;
     margin-top: 25px;
     border-radius: 10px;
+    line-height: 1.7;
 }
 
 .benefit {
@@ -105,6 +119,7 @@ header {
     padding: 30px;
     margin-top: 25px;
     border-radius: 10px;
+    line-height: 1.7;
 }
 
 .course-cards {
@@ -145,4 +160,28 @@ footer {
     padding: 20px;
     margin-top: 30px;
     border-radius: 8px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+.footer-links a:hover {
+    color: #f4a261;
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    nav {
+        padding: 20px;
+    }
 }
