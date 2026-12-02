@@ -19,7 +19,6 @@ body {
     color: #333333;
     line-height: 1.6;
     margin: 0;
-    padding: 0;
 }
 
 
@@ -29,12 +28,9 @@ header {
     background-color: #102B46;
     color: #FFFFFF;
     padding: 25px;
-    width: 100%;
     text-align: center;
-
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 10px;
 }
@@ -46,20 +42,13 @@ header {
     font-size: 28px;
     font-weight: bold;
     color: #E9A23B;
-    margin-bottom: 10px;
-}
-
-.logo span {
-    color: #E9A23B;
 }
 
 
 /* 5. ACADEMY NAME */
 
 header h1 {
-    color: #FFFFFF;
     font-size: 36px;
-    font-family: 'Poppins', sans-serif;
     margin: 10px 0;
 }
 
@@ -68,13 +57,13 @@ header h1 {
 
 .tagline {
     color: #20C7B7;
+    margin: 0;
 }
 
 
 /* 7. MAIN CONTENT */
 
 main {
-    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
@@ -108,7 +97,7 @@ h2 {
 }
 
 h3 {
-    color: #159B91;
+    color: #0F7A72;
     font-size: 20px;
     margin-bottom: 10px;
 }
@@ -118,9 +107,6 @@ h3 {
 
 p {
     font-size: 16px;
-    font-family: 'Open Sans', sans-serif;
-    line-height: 1.6;
-    color: #333333;
 }
 
 
@@ -132,65 +118,133 @@ ul {
 
 li {
     margin-bottom: 10px;
-    line-height: 1.6;
 }
 
 
 /* 12. LINK STYLING */
 
 a {
-    color: #159B91;
+    color: #0F7A72;
     text-decoration: none;
 }
 
-a:hover {
+a:hover,
+a:focus {
     text-decoration: underline;
 }
 
 
-/* 13. BUTTON STYLING */
+/* 13. DESKTOP WIREFRAME */
 
-button {
-    background-color: #159B91;
+.wireframe.desktop {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border: 2px solid #102B46;
+    border-radius: 8px;
+}
+
+.wireframe .wf-header {
+    background-color: #102B46;
     color: #FFFFFF;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: 'Open Sans', sans-serif;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.wireframe .wf-hero {
+    background-color: #E8EFF5;
+    color: #102B46;
+    padding: 40px 20px;
+    text-align: center;
+    font-weight: bold;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.wireframe .wf-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.wireframe .wf-content>div {
+    background-color: #F4F6F8;
+    border: 1px solid #DDDDDD;
+    padding: 30px;
+    text-align: center;
     font-weight: bold;
 }
 
-button:hover {
-    background-color: #102B46;
+.wireframe .wf-courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
 }
 
-
-/* 14. IMAGE STYLING */
-
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-
-/* 15. FOOTER STYLING */
-
-footer {
-    background-color: #102B46;
-    color: #FFFFFF;
+.wireframe .wf-courses>div {
+    border: 1px solid #159B91;
+    border-radius: 5px;
+    padding: 25px 10px;
     text-align: center;
-    padding: 20px;
-    margin-top: 20px;
+    font-weight: bold;
 }
 
-footer p {
+.wireframe .wf-footer {
+    background-color: #102B46;
     color: #FFFFFF;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
 }
 
 
-/* 16. RESPONSIVE DESIGN: TABLETS AND MOBILE */
+/* 14. MOBILE WIREFRAME */
+
+.wireframe.mobile {
+    width: 320px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 12px;
+    background-color: #FFFFFF;
+    border: 2px solid #159B91;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.wireframe.mobile .wf-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.wireframe.mobile .wf-hero {
+    padding: 25px 12px;
+}
+
+.wireframe.mobile .wf-content,
+.wireframe.mobile .wf-courses {
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.wireframe.mobile .wf-content>div,
+.wireframe.mobile .wf-courses>div {
+    padding: 20px;
+}
+
+.wireframe.mobile .wf-footer {
+    font-size: 12px;
+    padding: 15px 8px;
+}
+
+
+/* 15. RESPONSIVE DESIGN: TABLETS AND MOBILE */
 
 @media screen and (max-width: 768px) {
 
@@ -200,10 +254,6 @@ footer p {
 
     header h1 {
         font-size: 28px;
-    }
-
-    .tagline {
-        font-size: 16px;
     }
 
     main {
@@ -221,10 +271,15 @@ footer p {
     h3 {
         font-size: 18px;
     }
+
+    .wireframe .wf-content,
+    .wireframe .wf-courses {
+        grid-template-columns: 1fr;
+    }
 }
 
 
-/* 17. RESPONSIVE DESIGN: SMALL MOBILE PHONES */
+/* 16. RESPONSIVE DESIGN: SMALL MOBILE PHONES */
 
 @media screen and (max-width: 480px) {
 
@@ -247,132 +302,4 @@ footer p {
     p {
         font-size: 15px;
     }
-}
-
-/* DESKTOP WIREFRAME */
-
-.wireframe.desktop {
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #FFFFFF;
-    border: 2px solid #102B46;
-    border-radius: 8px;
-}
-
-/* WIREFRAME HEADER */
-
-.wireframe .wf-header {
-    background-color: #102B46;
-    color: #FFFFFF;
-    padding: 20px;
-    text-align: center;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-/* WIREFRAME HERO */
-
-.wireframe .wf-hero {
-    background-color: #E8EFF5;
-    color: #102B46;
-    padding: 40px 20px;
-    text-align: center;
-    font-weight: bold;
-    line-height: 2;
-    margin-bottom: 15px;
-}
-
-/* ABOUT AND WHY CHOOSE US */
-
-.wireframe .wf-content {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.wireframe .wf-content>div {
-    background-color: #F4F6F8;
-    border: 1px solid #DDDDDD;
-    padding: 30px;
-    text-align: center;
-    font-weight: bold;
-}
-
-/* COURSE AREAS */
-
-.wireframe .wf-courses {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.wireframe .wf-courses>div {
-    background-color: #FFFFFF;
-    border: 1px solid #159B91;
-    border-radius: 5px;
-    padding: 25px 10px;
-    text-align: center;
-    font-weight: bold;
-}
-
-/* WIREFRAME FOOTER */
-
-.wireframe .wf-footer {
-    background-color: #102B46;
-    color: #FFFFFF;
-    padding: 20px;
-    text-align: center;
-    font-weight: bold;
-}
-
-/* MOBILE WIREFRAME */
-
-.wireframe.mobile {
-    width: 320px;
-    max-width: 100%;
-    margin: 20px auto;
-    padding: 12px;
-    background-color: #FFFFFF;
-    border: 2px solid #159B91;
-    border-radius: 12px;
-}
-
-/* MOBILE CONTENT */
-
-.wireframe.mobile .wf-header {
-    padding: 15px;
-    font-size: 14px;
-}
-
-.wireframe.mobile .wf-hero {
-    padding: 25px 12px;
-    font-size: 13px;
-}
-
-.wireframe.mobile .wf-content {
-    display: block;
-}
-
-.wireframe.mobile .wf-content>div {
-    padding: 20px;
-    margin-bottom: 10px;
-    font-size: 13px;
-}
-
-.wireframe.mobile .wf-courses {
-    display: block;
-}
-
-.wireframe.mobile .wf-courses>div {
-    padding: 20px;
-    margin-bottom: 10px;
-    font-size: 13px;
-}
-
-.wireframe.mobile .wf-footer {
-    font-size: 12px;
-    padding: 15px 8px;
 }
