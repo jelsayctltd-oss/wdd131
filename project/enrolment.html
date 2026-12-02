@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enrol in practical online courses at SkillBridge Learning Academy.">
+    <meta name="author" content="Samson Yakubu">
+    <title>Enrolment | SkillBridge Learning Academy</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <span>SB</span>
+        </div>
+
+        <div class="header-content">
+            <h1>SkillBridge Learning Academy</h1>
+            <p class="tagline">Practical Skills. Better Opportunities.</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="enrolment.html">Enrolment</a></li>
+                <li><a href="references.html">References</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="enrolment-intro">
+            <h2>Begin Your Learning Journey</h2>
+            <p>Thank you for your interest in SkillBridge Learning Academy.</p>
+            <p>Complete the enrolment form below to tell us about yourself and the course you would like to study.</p>
+        </section>
+
+        <section class="enrolment-form-section">
+            <h2>Enrolment Form</h2>
+            <p>Please provide the following information to express your interest in a course.</p>
+
+            <form action="thankyou.html" method="get">
+            </form>
+        </section>
+
+        <div class="form-group">
+            <label for="student-name">Full Name</label>
+            <input type="text" id="student-name" name="studentName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="student-email">Email Address</label>
+            <input type="email" id="student-email" name="studentEmail" required>
+        </div>
+
+        <div class="form-group">
+            <label for="course-choice">Choose a Course</label>
+            <select id="course-choice" name="courseChoice" required>
+                <option value="">Select a course</option>
+                <option value="excel">Microsoft Excel</option>
+                <option value="accounting">Accounting and Bookkeeping</option>
+                <option value="finance">Finance and Business Skills</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="student-phone">Phone Number</label>
+            <input type="tel" id="student-phone" name="studentPhone">
+        </div>
+
+        <div class="form-group">
+            <label for="learning-goals">What Do You Hope to Learn?</label>
+            <textarea id="learning-goals" name="learningGoals" rows="5"></textarea>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Begin My Learning Journey</button>
+        </div>
+
+        <p class="form-note">
+            Your information is provided for this learning enquiry.
+            Please do not submit sensitive personal or financial information.
+        </p>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h2>SkillBridge Learning Academy</h2>
+            <p>Practical Skills. Better Opportunities.</p>
+            <p>Helping learners build practical skills for education, work and business.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="enrolment.html">Enrolment</a>
+            <a href="references.html">References</a>
+        </div>
+
+        <p class="copyright">
+            &copy; <span id="current-year"></span> SkillBridge Learning Academy
+        </p>
+    </footer>
+
+</body>
+
+</html>
