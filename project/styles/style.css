@@ -148,14 +148,14 @@ nav a.active {
 /* Homepage hero image */
 
 .hero img {
+    display: block;
     width: 100%;
     max-width: 500px;
-    height: 300px;
+    height: auto;
     object-fit: cover;
     border-radius: 12px;
     margin: 20px auto;
 }
-
 
 /* =====================================================
    5. BUTTONS
