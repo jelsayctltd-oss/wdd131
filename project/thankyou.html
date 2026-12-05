@@ -4,39 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your SkillBridge Learning Academy enrolment summary.">
-    <title>Enrolment Confirmation | SkillBridge Learning Academy</title>
+    <meta name="description"
+        content="Your SkillBridge Learning Academy enrolment confirmation and application summary.">
+    <title>Application Confirmation | SkillBridge Learning Academy</title>
     <link rel="stylesheet" href="styles/style.css">
     <script src="scripts/script.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="header-content">
-            <h1>SkillBridge Learning Academy</h1>
-            <p>Practical Skills. Better Opportunities.</p>
-        </div>
 
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="courses.html">Courses</a>
-            <a href="enrolment.html">Enrolment</a>
-            <a href="references.html">References</a>
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="SkillBridge Learning Academy home">
+            <img src="images/skillbridge-logo.webp"
+                alt="SkillBridge Learning Academy - Practical Skills. Better Opportunities." class="site-logo"
+                width="800" height="267">
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="enrolment.html" class="active">Enrolment</a></li>
+                <li><a href="references.html">References</a></li>
+            </ul>
         </nav>
     </header>
 
     <main class="thankyou-container">
+
         <section class="confirmation-section">
-            <h2>Thank You for Your Application!</h2>
+            <h2>Application Received Successfully!</h2>
 
             <p>
-                Your enrolment information has been saved in this
-                browser. Below is a summary of the information
-                entered in your application.
+                Thank you for choosing SkillBridge Learning Academy.
+                We appreciate your interest in our training programmes.
+                Your application details are presented below for your reference.
+            </p>
+
+            <p>
+                <strong>Application Status:</strong>
+                <span>Submitted – Awaiting Review</span>
             </p>
         </section>
 
         <section class="application-summary">
+
             <h2>Applicant Information</h2>
 
             <p><strong>Name:</strong> <span id="receipt-name"></span></p>
@@ -47,43 +59,75 @@
             <div id="receipt-courses"></div>
 
             <h2>Fee Summary</h2>
-            <p><strong>Payment option:</strong> <span id="receipt-payment"></span></p>
-            <p><strong>Total course fees:</strong> <span id="receipt-total"></span></p>
-            <p><strong>Initial payment:</strong> <span id="receipt-initial"></span></p>
-            <p><strong>Outstanding balance:</strong> <span id="receipt-balance"></span></p>
+
+            <p><strong>Payment Option:</strong> <span id="receipt-payment"></span></p>
+            <p><strong>Total Course Fees:</strong> <span id="receipt-total"></span></p>
+            <p><strong>Initial Payment Due:</strong> <span id="receipt-initial"></span></p>
+            <p><strong>Outstanding Balance:</strong> <span id="receipt-balance"></span></p>
+
+            <p class="form-note">
+                These figures represent your selected course fees and payment preference.
+                Payment instructions will be provided after your application has been reviewed.
+            </p>
+
         </section>
 
         <section class="next-steps">
+
             <h2>What Happens Next?</h2>
 
             <ol>
-                <li>Your application will need to be reviewed.</li>
-                <li>Course details and payment instructions will be provided after review.</li>
-                <li>Payment will be verified before admission is confirmed.</li>
-                <li>You will receive information about orientation, timetable and learning materials.</li>
-                <li>After successfully completing your course and meeting the requirements, you will be eligible for a
-                    certificate.</li>
+                <li>
+                    <strong>Application Review:</strong>
+                    The academy will review your submitted application and selected courses.
+                </li>
+
+                <li>
+                    <strong>Payment Instructions:</strong>
+                    You will receive confirmation of your course selection and payment instructions.
+                </li>
+
+                <li>
+                    <strong>Payment Verification:</strong>
+                    Your payment will be verified before your admission is confirmed.
+                </li>
+
+                <li>
+                    <strong>Learning Orientation:</strong>
+                    You will receive information about your course timetable, orientation and learning materials.
+                </li>
+
+                <li>
+                    <strong>Course Completion:</strong>
+                    Upon successful completion of your course and fulfilment of the requirements, you will be eligible
+                    for a certificate.
+                </li>
             </ol>
+
         </section>
 
         <p id="receipt-message" class="form-message" aria-live="polite"></p>
 
         <p class="prototype-notice">
-            <strong>Important:</strong> This is a website prototype.
-            Your application summary is stored locally in this browser
-            and has not been transmitted to the academy. No payment has
-            been made or confirmed through this page.
+            <strong>Important Notice:</strong>
+            This website is currently a prototype. Your application summary
+            is stored locally in this browser and has not been transmitted
+            to the academy. No payment has been made or confirmed through
+            this page. Your admission is subject to review and confirmation
+            by the academy.
         </p>
 
         <div class="thankyou-links">
             <a href="courses.html" class="button-link">Explore More Courses</a>
             <a href="index.html" class="button-link">Return to Home</a>
         </div>
+
     </main>
 
     <footer>
         <p>&copy; <span id="current-year"></span> SkillBridge Learning Academy. All rights reserved.</p>
     </footer>
+
 </body>
 
 </html>

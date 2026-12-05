@@ -52,10 +52,13 @@ const courses = [
 // ============================================
 
 const draftKey = "skillbridgeEnrolmentDraft";
-const applicationsKey = "skillbridgeEnrolments";
-const latestApplicationKey = "skillbridgeLatestEnrolment";
+const receiptKey = "skillbridgeCurrentReceipt";
 
 const NGN_PER_USD = 1386.57;
+
+// Remove information retained by the previous version.
+localStorage.removeItem("skillbridgeEnrolments");
+localStorage.removeItem("skillbridgeLatestEnrolment");
 
 
 // ============================================
@@ -179,6 +182,7 @@ function getSelectedCourses() {
 // 9. UPDATE ENROLMENT FEE SUMMARY
 // ============================================
 
+
 function updateFeeSummary() {
     const selectedCourses = getSelectedCourses();
 
@@ -219,17 +223,20 @@ function updateFeeSummary() {
     }
 
     if (totalSummary) {
-        totalSummary.textContent = formatCurrency(totalFee, currency);
+        totalSummary.textContent =
+            `Combined course fee: ${formatCurrency(totalFee, currency)}`;
     }
 
     if (firstPaymentSummary) {
         firstPaymentSummary.textContent =
-            formatCurrency(initialPayment, currency);
+            payment === "instalments"
+                ? `Initial payment (60%): ${formatCurrency(initialPayment, currency)}`
+                : `Full payment: ${formatCurrency(initialPayment, currency)}`;
     }
 
     if (balanceSummary) {
         balanceSummary.textContent =
-            formatCurrency(remainingBalance, currency);
+            `Remaining balance (40%): ${formatCurrency(remainingBalance, currency)}`;
     }
 
     return {
@@ -271,6 +278,22 @@ if (paymentChoice) {
         updateFeeSummary();
         saveEnrolmentDraft();
     });
+}
+
+
+// ============================================
+// PRESELECT COURSE FROM COURSES PAGE
+// ============================================
+
+const urlParameters = new URLSearchParams(window.location.search);
+const requestedCourse = urlParameters.get("course");
+
+if (requestedCourse && courseCheckboxes.length) {
+    courseCheckboxes.forEach(checkbox => {
+        checkbox.checked = checkbox.value === requestedCourse;
+    });
+
+    updateFeeSummary();
 }
 
 
@@ -392,8 +415,6 @@ function loadPreviousApplicants() {
         return;
     }
 
-    const applications = getPreviousApplications();
-
     const uniqueApplicants = new Map();
 
     applications.forEach(application => {
@@ -408,8 +429,6 @@ function loadPreviousApplicants() {
         .map(name => `<option value="${name}"></option>`)
         .join("");
 }
-
-loadPreviousApplicants();
 
 
 // ============================================
@@ -529,6 +548,7 @@ if (clearDraftButton) {
 restoreEnrolmentDraft();
 
 
+
 // ============================================
 // 19. SUBMIT ENROLMENT APPLICATION
 // ============================================
@@ -544,6 +564,7 @@ if (enrolmentForm) {
 
         const feeSummary = updateFeeSummary();
 
+        // Validate applicant's name and email.
         if (!name || !email) {
             if (formMessage) {
                 formMessage.textContent =
@@ -552,6 +573,7 @@ if (enrolmentForm) {
             return;
         }
 
+        // Validate email address.
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             if (formMessage) {
                 formMessage.textContent =
@@ -560,6 +582,7 @@ if (enrolmentForm) {
             return;
         }
 
+        // Ensure at least one course is selected.
         if (feeSummary.selectedCourses.length === 0) {
             if (formMessage) {
                 formMessage.textContent =
@@ -568,6 +591,7 @@ if (enrolmentForm) {
             return;
         }
 
+        // Ensure a payment option is selected.
         if (!feeSummary.payment) {
             if (formMessage) {
                 formMessage.textContent =
@@ -576,11 +600,14 @@ if (enrolmentForm) {
             return;
         }
 
+        // Prepare the current applicant's application record.
         const enrolmentRecord = {
             name,
             email,
             phone,
+
             courseIds: feeSummary.selectedCourses.map(course => course.id),
+
             courseNames: feeSummary.selectedCourses.map(course => course.name),
 
             courseDetails: feeSummary.selectedCourses.map(course => ({
@@ -600,38 +627,39 @@ if (enrolmentForm) {
         };
 
         try {
-            const applications = getPreviousApplications();
-
-            applications.push(enrolmentRecord);
-
-            localStorage.setItem(
-                applicationsKey,
-                JSON.stringify(applications)
-            );
-
-            // IMPORTANT: This is the same key used by the Thank You page.
-            localStorage.setItem(
-                latestApplicationKey,
+            // Store the receipt temporarily for the Thank You page.
+            sessionStorage.setItem(
+                "skillbridgeCurrentReceipt",
                 JSON.stringify(enrolmentRecord)
             );
 
+            // Remove any unfinished application draft.
             localStorage.removeItem(draftKey);
 
-            loadPreviousApplicants();
+            // Clear the form after successful submission.
+            enrolmentForm.reset();
 
+            // Reset the fee summary.
+            updateFeeSummary();
+
+            // Clear form messages.
             if (formMessage) {
-                formMessage.textContent =
-                    "Your application has been saved successfully.";
+                formMessage.textContent = "";
             }
 
+            if (draftStatus) {
+                draftStatus.textContent = "";
+            }
+
+            // Redirect to the Thank You page.
             window.location.href = "thankyou.html";
 
         } catch (error) {
-            console.error("Unable to save application:", error);
+            console.error("Unable to process application:", error);
 
             if (formMessage) {
                 formMessage.textContent =
-                    "Your application could not be saved. Please check your browser storage and try again.";
+                    "Your application could not be processed. Please try again.";
             }
         }
     });
@@ -651,11 +679,16 @@ if (receiptCourses) {
 
     try {
         latestApplication = JSON.parse(
-            localStorage.getItem(latestApplicationKey)
+            sessionStorage.getItem(receiptKey)
         );
     } catch (error) {
-        console.error("Unable to read saved application:", error);
+        console.error("Unable to read application receipt:", error);
     }
+
+    // Remove the stored receipt immediately after reading it.
+    // The information remains visible on this page until the
+    // visitor leaves or refreshes the page.
+    sessionStorage.removeItem(receiptKey);
 
     if (latestApplication) {
         const currency = latestApplication.currency || "NGN";
@@ -708,9 +741,21 @@ if (receiptCourses) {
         }
 
     } else {
+        // No previous applicant's details should be displayed.
+        document.querySelector("#receipt-name").textContent = "";
+        document.querySelector("#receipt-email").textContent = "";
+        document.querySelector("#receipt-phone").textContent = "";
+
+        document.querySelector("#receipt-payment").textContent = "";
+        document.querySelector("#receipt-total").textContent = "";
+        document.querySelector("#receipt-initial").textContent = "";
+        document.querySelector("#receipt-balance").textContent = "";
+
+        receiptCourses.innerHTML = "";
+
         if (receiptMessage) {
             receiptMessage.textContent =
-                "No saved application was found. Please complete the enrolment form first.";
+                "No active application receipt was found. Please complete the enrolment form to submit a new application.";
         }
     }
 }
