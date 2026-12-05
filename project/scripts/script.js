@@ -280,23 +280,6 @@ if (paymentChoice) {
     });
 }
 
-
-// ============================================
-// PRESELECT COURSE FROM COURSES PAGE
-// ============================================
-
-const urlParameters = new URLSearchParams(window.location.search);
-const requestedCourse = urlParameters.get("course");
-
-if (requestedCourse && courseCheckboxes.length) {
-    courseCheckboxes.forEach(checkbox => {
-        checkbox.checked = checkbox.value === requestedCourse;
-    });
-
-    updateFeeSummary();
-}
-
-
 // ============================================
 // 11. GET PREVIOUS APPLICATIONS
 // ============================================
@@ -547,6 +530,26 @@ if (clearDraftButton) {
 
 restoreEnrolmentDraft();
 
+
+// ============================================
+// PRESELECT COURSE FROM COURSES PAGE
+// ============================================
+
+const urlParameters = new URLSearchParams(window.location.search);
+const requestedCourse = urlParameters.get("course");
+
+const validCourse = courses.some(
+    course => course.id === requestedCourse
+);
+
+if (validCourse && courseCheckboxes.length) {
+    courseCheckboxes.forEach(checkbox => {
+        checkbox.checked = checkbox.value === requestedCourse;
+    });
+
+    updateFeeSummary();
+    saveEnrolmentDraft();
+}
 
 
 // ============================================
