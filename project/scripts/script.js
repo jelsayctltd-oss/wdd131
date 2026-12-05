@@ -1,18 +1,23 @@
 
-/* =========================================
-   SKILLBRIDGE LEARNING ACADEMY
-   MAIN JAVASCRIPT FILE
-========================================= */
+// ============================================
+// SKILLBRIDGE LEARNING ACADEMY
+// COMPLETE WEBSITE JAVASCRIPT
+// ============================================
 
-// 1. DISPLAY CURRENT YEAR IN FOOTER
+// ============================================
+// 1. CURRENT YEAR
+// ============================================
 
 const currentYear = document.querySelector("#current-year");
 
 if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
+    currentYear.textContent = `${new Date().getFullYear()}`;
 }
 
-// 2. COURSE INFORMATION ARRAY
+
+// ============================================
+// 2. COURSE INFORMATION
+// ============================================
 
 const courses = [
     {
@@ -41,29 +46,106 @@ const courses = [
     }
 ];
 
-// 3. DISPLAY COURSE INFORMATION
+
+// ============================================
+// 3. STORAGE SETTINGS AND CURRENCY
+// ============================================
+
+const draftKey = "skillbridgeEnrolmentDraft";
+const applicationsKey = "skillbridgeEnrolments";
+const latestApplicationKey = "skillbridgeLatestEnrolment";
+
+const NGN_PER_USD = 1386.57;
+
+
+// ============================================
+// 4. DISPLAY COURSES
+// ============================================
 
 function displayCourses() {
+    const courseContainer = document.querySelector("#course-list");
 
-    const courseList = document.querySelector("#course-list");
-
-    if (!courseList) {
+    if (!courseContainer) {
         return;
     }
 
-    courseList.innerHTML = courses.map(course => `
-        <div class="course-item">
+    courseContainer.innerHTML = courses.map(course => `
+        <article class="course-card">
             <h3>${course.name}</h3>
-            <p><strong>Category:</strong> ${course.category}</p>
             <p>${course.description}</p>
+            <p><strong>Category:</strong> ${course.category}</p>
             <p><strong>Duration:</strong> ${course.duration}</p>
-        </div>
+            <p><strong>Fee:</strong> ₦${course.fee.toLocaleString("en-NG")}</p>
+        </article>
     `).join("");
 }
 
-// 4. ENROLMENT FORM ELEMENTS
+displayCourses();
 
-const enrolmentForm = document.querySelector("#enrolment-form");
+
+// ============================================
+// 5. COURSE FILTERING
+// ============================================
+
+const courseFilter = document.querySelector("#course-filter");
+
+if (courseFilter) {
+    courseFilter.addEventListener("change", () => {
+        const selectedCategory = courseFilter.value;
+
+        const filteredCourses = selectedCategory === "all"
+            ? courses
+            : courses.filter(course =>
+                course.category.toLowerCase() === selectedCategory.toLowerCase()
+            );
+
+        const courseContainer = document.querySelector("#course-list");
+
+        if (courseContainer) {
+            courseContainer.innerHTML = filteredCourses.map(course => `
+                <article class="course-card">
+                    <h3>${course.name}</h3>
+                    <p>${course.description}</p>
+                    <p><strong>Category:</strong> ${course.category}</p>
+                    <p><strong>Duration:</strong> ${course.duration}</p>
+                    <p><strong>Fee:</strong> ₦${course.fee.toLocaleString("en-NG")}</p>
+                </article>
+            `).join("");
+        }
+    });
+}
+
+
+// ============================================
+// 6. CURRENCY FORMATTING
+// ============================================
+
+function formatCurrency(amount, currency = "NGN") {
+    return new Intl.NumberFormat(
+        currency === "USD" ? "en-US" : "en-NG",
+        {
+            style: "currency",
+            currency: currency
+        }
+    ).format(amount);
+}
+
+function convertCurrency(amount, currency) {
+    if (currency === "USD") {
+        return amount / NGN_PER_USD;
+    }
+
+    return amount;
+}
+
+
+// ============================================
+// 7. ENROLMENT FORM ELEMENTS
+// ============================================
+
+const enrolmentForm =
+    document.querySelector("#enrolment-form") ||
+    document.querySelector("form");
 
 const studentNameInput = document.querySelector("#student-name");
 const studentEmailInput = document.querySelector("#student-email");
@@ -73,647 +155,510 @@ const learningGoalsInput = document.querySelector("#learning-goals");
 const currencyChoice = document.querySelector("#currency-choice");
 const paymentChoice = document.querySelector("#payment-choice");
 
-const courseCheckboxes = document.querySelectorAll(
-    'input[name="courseChoice"]'
-);
-
-const feeCourse = document.querySelector("#fee-course");
-const feeTotal = document.querySelector("#fee-total");
-const feeFirstPayment = document.querySelector("#fee-first-payment");
-const feeBalance = document.querySelector("#fee-balance");
-
 const formMessage = document.querySelector("#form-message");
-
 const draftStatus = document.querySelector("#draft-status");
 const clearDraftButton = document.querySelector("#clear-draft");
 
-const applicantSuggestions = document.querySelector("#previous-applicants");
 
-// 5. STORAGE KEYS
-
-const draftKey = "skillbridgeEnrolmentDraft";
-
-const applicationsKey = "skillbridgeEnrolments";
-
-const latestApplicationKey = "skillbridgeLatestEnrolment";
-
-// 6. CURRENCY REFERENCE RATE
-
-// Illustrative reference rate only.
-// Update this rate before accepting real payments.
-// It is not a live exchange rate.
-
-const NGN_PER_USD = 1386.57;
-
-// 7. FORMAT CURRENCY
-
-function formatCurrency(amount, currency) {
-
-    return new Intl.NumberFormat(
-        currency === "USD" ? "en-US" : "en-NG",
-        {
-            style: "currency",
-            currency: currency,
-            minimumFractionDigits: currency === "USD" ? 2 : 0,
-            maximumFractionDigits: currency === "USD" ? 2 : 0
-        }
-    ).format(amount);
-}
-
+// ============================================
 // 8. GET SELECTED COURSES
+// ============================================
 
 function getSelectedCourses() {
-
-    const selectedIds = Array.from(courseCheckboxes)
-        .filter(checkbox => checkbox.checked)
-        .map(checkbox => checkbox.value);
-
-    return courses.filter(course =>
-        selectedIds.includes(course.id)
+    const selectedCheckboxes = document.querySelectorAll(
+        'input[name="courseChoice"]:checked'
     );
+
+    return Array.from(selectedCheckboxes)
+        .map(checkbox => courses.find(course => course.id === checkbox.value))
+        .filter(course => course !== undefined);
 }
 
-// 9. UPDATE COURSE FEE SUMMARY
+
+// ============================================
+// 9. UPDATE ENROLMENT FEE SUMMARY
+// ============================================
 
 function updateFeeSummary() {
-
-    if (!feeCourse || !currencyChoice || !paymentChoice) {
-        return;
-    }
-
     const selectedCourses = getSelectedCourses();
 
-    const selectedCurrency = currencyChoice.value;
-    const selectedPayment = paymentChoice.value;
-
-    if (selectedCourses.length === 0) {
-
-        feeCourse.textContent =
-            "Select at least one course to view your fee.";
-
-        feeTotal.textContent =
-            "Combined course fee: Not yet available";
-
-        feeFirstPayment.textContent =
-            "Initial payment: Not yet available";
-
-        feeBalance.textContent =
-            "Remaining balance: Not yet available";
-
-        return;
-    }
+    const currency = currencyChoice?.value || "NGN";
+    const payment = paymentChoice?.value || "full";
 
     const totalNGN = selectedCourses.reduce(
         (total, course) => total + course.fee,
         0
     );
 
-    const totalFee = selectedCurrency === "USD"
-        ? totalNGN / NGN_PER_USD
-        : totalNGN;
+    const totalFee = convertCurrency(totalNGN, currency);
 
-    const firstPayment = selectedPayment === "full"
-        ? totalFee
-        : totalFee * 0.60;
+    const initialPayment = payment === "instalments"
+        ? totalFee * 0.60
+        : totalFee;
 
-    const remainingBalance = selectedPayment === "full"
-        ? 0
-        : totalFee * 0.40;
+    const remainingBalance = totalFee - initialPayment;
 
-    // Display individual selected courses
+    const courseSummary = document.querySelector("#fee-course");
+    const totalSummary = document.querySelector("#fee-total");
+    const firstPaymentSummary = document.querySelector("#fee-first-payment");
+    const balanceSummary = document.querySelector("#fee-balance");
 
-    const courseBreakdown = selectedCourses.map(course => {
-
-        const courseFee = selectedCurrency === "USD"
-            ? course.fee / NGN_PER_USD
-            : course.fee;
-
-        return `
-            <p>
-                <strong>${course.name}</strong><br>
-                ${formatCurrency(courseFee, selectedCurrency)}
-                (${course.duration})
-            </p>
-        `;
-
-    }).join("");
-
-    feeCourse.innerHTML = `
-        <h4>Selected Courses (${selectedCourses.length})</h4>
-        ${courseBreakdown}
-    `;
-
-    // Display combined fee
-
-    feeTotal.textContent =
-        `Combined course fee: ${formatCurrency(totalFee, selectedCurrency)}`;
-
-    if (!selectedPayment) {
-
-        feeFirstPayment.textContent =
-            "Select a payment option to see your initial payment.";
-
-        feeBalance.textContent =
-            "Select a payment option to see your remaining balance.";
-
-        return;
+    if (courseSummary) {
+        courseSummary.innerHTML = selectedCourses.length
+            ? selectedCourses.map(course => `
+                <p>
+                    <strong>${course.name}</strong> -
+                    ${course.duration} -
+                    ${formatCurrency(
+                convertCurrency(course.fee, currency),
+                currency
+            )}
+                </p>
+            `).join("")
+            : "No course selected yet.";
     }
 
-    feeFirstPayment.textContent =
-        `Initial payment: ${formatCurrency(firstPayment, selectedCurrency)}`;
+    if (totalSummary) {
+        totalSummary.textContent = formatCurrency(totalFee, currency);
+    }
 
-    feeBalance.textContent =
-        `Remaining balance: ${formatCurrency(remainingBalance, selectedCurrency)}`;
+    if (firstPaymentSummary) {
+        firstPaymentSummary.textContent =
+            formatCurrency(initialPayment, currency);
+    }
+
+    if (balanceSummary) {
+        balanceSummary.textContent =
+            formatCurrency(remainingBalance, currency);
+    }
+
+    return {
+        selectedCourses,
+        currency,
+        payment,
+        totalNGN,
+        totalFee,
+        initialPayment,
+        remainingBalance
+    };
 }
 
-// 10. AUTOMATICALLY UPDATE FEE SUMMARY
+
+// ============================================
+// 10. LISTEN FOR COURSE AND PAYMENT CHANGES
+// ============================================
+
+const courseCheckboxes = document.querySelectorAll(
+    'input[name="courseChoice"]'
+);
 
 courseCheckboxes.forEach(checkbox => {
-    checkbox.addEventListener("change", updateFeeSummary);
+    checkbox.addEventListener("change", () => {
+        updateFeeSummary();
+        saveEnrolmentDraft();
+    });
 });
 
 if (currencyChoice) {
-    currencyChoice.addEventListener("change", updateFeeSummary);
+    currencyChoice.addEventListener("change", () => {
+        updateFeeSummary();
+        saveEnrolmentDraft();
+    });
 }
 
 if (paymentChoice) {
-    paymentChoice.addEventListener("change", updateFeeSummary);
+    paymentChoice.addEventListener("change", () => {
+        updateFeeSummary();
+        saveEnrolmentDraft();
+    });
 }
 
+
+// ============================================
 // 11. GET PREVIOUS APPLICATIONS
+// ============================================
 
 function getPreviousApplications() {
-
     try {
-
         return JSON.parse(
             localStorage.getItem(applicationsKey)
         ) || [];
-
     } catch (error) {
-
         return [];
-
     }
 }
 
-// 12. AUTOMATICALLY SAVE UNFINISHED FORM
+
+// ============================================
+// 12. SAVE UNFINISHED ENROLMENT FORM
+// ============================================
 
 function saveEnrolmentDraft() {
-
-    if (!enrolmentForm) {
+    if (!studentNameInput) {
         return;
     }
 
     const draft = {
-
-        studentName: studentNameInput.value,
-
-        studentEmail: studentEmailInput.value,
-
-        studentPhone: studentPhoneInput.value,
-
-        learningGoals: learningGoalsInput.value,
-
+        name: studentNameInput.value,
+        email: studentEmailInput?.value || "",
+        phone: studentPhoneInput?.value || "",
+        learningGoals: learningGoalsInput?.value || "",
         selectedCourses: getSelectedCourses().map(course => course.id),
-
-        currency: currencyChoice.value,
-
-        payment: paymentChoice.value
-
+        currency: currencyChoice?.value || "NGN",
+        payment: paymentChoice?.value || "full"
     };
 
-    try {
+    localStorage.setItem(draftKey, JSON.stringify(draft));
 
-        localStorage.setItem(
-            draftKey,
-            JSON.stringify(draft)
-        );
-
-        if (draftStatus) {
-
-            draftStatus.textContent =
-                "Your progress has been saved automatically on this device.";
-
-        }
-
-    } catch (error) {
-
-        if (draftStatus) {
-
-            draftStatus.textContent =
-                "Your progress could not be saved in this browser.";
-
-        }
-
+    if (draftStatus) {
+        draftStatus.textContent = "Your information is being saved automatically.";
     }
 }
 
-// 13. RESTORE UNFINISHED FORM
+
+// ============================================
+// 13. RESTORE UNFINISHED ENROLMENT FORM
+// ============================================
 
 function restoreEnrolmentDraft() {
+    const savedDraft = localStorage.getItem(draftKey);
 
-    if (!enrolmentForm) {
+    if (!savedDraft || !studentNameInput) {
+        updateFeeSummary();
         return;
     }
 
     try {
-
-        const savedDraft = localStorage.getItem(draftKey);
-
-        if (!savedDraft) {
-            return;
-        }
-
         const draft = JSON.parse(savedDraft);
 
-        studentNameInput.value = draft.studentName || "";
+        studentNameInput.value = draft.name || "";
 
-        studentEmailInput.value = draft.studentEmail || "";
+        if (studentEmailInput) {
+            studentEmailInput.value = draft.email || "";
+        }
 
-        studentPhoneInput.value = draft.studentPhone || "";
+        if (studentPhoneInput) {
+            studentPhoneInput.value = draft.phone || "";
+        }
 
-        learningGoalsInput.value = draft.learningGoals || "";
+        if (learningGoalsInput) {
+            learningGoalsInput.value = draft.learningGoals || "";
+        }
+
+        if (currencyChoice) {
+            currencyChoice.value = draft.currency || "NGN";
+        }
+
+        if (paymentChoice) {
+            paymentChoice.value = draft.payment || "full";
+        }
 
         courseCheckboxes.forEach(checkbox => {
-
-            checkbox.checked =
-                (draft.selectedCourses || []).includes(checkbox.value);
-
+            checkbox.checked = (draft.selectedCourses || []).includes(
+                checkbox.value
+            );
         });
-
-        currencyChoice.value = draft.currency || "NGN";
-
-        paymentChoice.value = draft.payment || "";
 
         updateFeeSummary();
 
         if (draftStatus) {
-
-            draftStatus.textContent =
-                "Your previous unfinished application has been restored. You can continue where you stopped.";
-
+            draftStatus.textContent = "Your saved information has been restored.";
         }
 
     } catch (error) {
-
-        if (draftStatus) {
-
-            draftStatus.textContent =
-                "Your previous application could not be restored.";
-
-        }
-
+        console.error("Unable to restore saved enrolment information:", error);
     }
 }
 
-// 14. SAVE FORM ENTRIES AS THE LEARNER TYPES
+
+// ============================================
+// 14. AUTOMATIC DRAFT SAVING
+// ============================================
 
 if (enrolmentForm) {
-
     enrolmentForm.addEventListener("input", saveEnrolmentDraft);
-
     enrolmentForm.addEventListener("change", saveEnrolmentDraft);
-
 }
 
-// 15. LOAD PREVIOUS APPLICANT NAMES
+
+// ============================================
+// 15. PREVIOUS APPLICANT NAME SUGGESTIONS
+// ============================================
 
 function loadPreviousApplicants() {
+    const applicantList = document.querySelector("#previous-applicants");
 
-    if (!applicantSuggestions) {
+    if (!applicantList) {
         return;
     }
 
-    const savedApplications = getPreviousApplications();
+    const applications = getPreviousApplications();
 
     const uniqueApplicants = new Map();
 
-    savedApplications.forEach(applicant => {
+    applications.forEach(application => {
+        const normalizedName = (application.name || "").trim().toLowerCase();
 
-        if (applicant.name) {
-
-            uniqueApplicants.set(
-                applicant.name.trim().toLowerCase(),
-                applicant.name.trim()
-            );
-
+        if (normalizedName) {
+            uniqueApplicants.set(normalizedName, application.name);
         }
-
     });
 
-    applicantSuggestions.innerHTML = "";
-
-    uniqueApplicants.forEach(name => {
-
-        const option = document.createElement("option");
-
-        option.value = name;
-
-        applicantSuggestions.appendChild(option);
-
-    });
-
+    applicantList.innerHTML = Array.from(uniqueApplicants.values())
+        .map(name => `<option value="${name}"></option>`)
+        .join("");
 }
 
-// 16. RESTORE ALL PREVIOUS APPLICANT DETAILS
+loadPreviousApplicants();
+
+
+// ============================================
+// 16. RETRIEVE PREVIOUS APPLICANT INFORMATION
+// ============================================
 
 function retrievePreviousApplicant() {
+    if (!studentNameInput) {
+        return;
+    }
 
     const enteredName = studentNameInput.value.trim().toLowerCase();
 
-    if (!enteredName) {
-        return;
-    }
+    const applications = getPreviousApplications();
 
-    const savedApplications = getPreviousApplications();
-
-    // Find the most recent application for the selected name
-
-    const previousApplicant = [...savedApplications]
+    const matchingApplication = [...applications]
         .reverse()
-        .find(applicant =>
-            applicant.name.trim().toLowerCase() === enteredName
+        .find(application =>
+            (application.name || "").trim().toLowerCase() === enteredName
         );
 
-    if (!previousApplicant) {
+    if (!matchingApplication) {
         return;
     }
 
-    // Restore personal information
+    studentNameInput.value = matchingApplication.name || "";
 
-    studentNameInput.value = previousApplicant.name || "";
+    if (studentEmailInput) {
+        studentEmailInput.value = matchingApplication.email || "";
+    }
 
-    studentEmailInput.value = previousApplicant.email || "";
+    if (studentPhoneInput) {
+        studentPhoneInput.value = matchingApplication.phone || "";
+    }
 
-    studentPhoneInput.value = previousApplicant.phone || "";
+    if (learningGoalsInput) {
+        learningGoalsInput.value =
+            matchingApplication.learningGoals ||
+            matchingApplication.goals ||
+            "";
+    }
 
-    learningGoalsInput.value =
-        previousApplicant.learningGoals ||
-        previousApplicant.goals ||
-        "";
+    if (currencyChoice) {
+        currencyChoice.value = matchingApplication.currency || "NGN";
+    }
 
-    // Restore previously selected courses
+    if (paymentChoice) {
+        paymentChoice.value =
+            matchingApplication.paymentOption ||
+            matchingApplication.payment ||
+            "full";
+    }
 
-    const previousCourseIds = previousApplicant.courseIds ||
-        (previousApplicant.course
-            ? [previousApplicant.course]
+    const savedCourseIds = matchingApplication.courseIds ||
+        (matchingApplication.course
+            ? [matchingApplication.course]
             : []);
 
     courseCheckboxes.forEach(checkbox => {
-
-        checkbox.checked =
-            previousCourseIds.includes(checkbox.value);
-
+        checkbox.checked = savedCourseIds.includes(checkbox.value);
     });
 
-    // Restore currency and payment option
-
-    currencyChoice.value = previousApplicant.currency || "NGN";
-
-    paymentChoice.value =
-        previousApplicant.paymentOption || "full";
-
-    // Update the fee summary
-
     updateFeeSummary();
-
-    // Save restored information as a new draft
-
     saveEnrolmentDraft();
 
-    if (draftStatus) {
-
-        draftStatus.textContent =
-            "Previous application details restored. You can edit any information before submitting.";
-
+    if (formMessage) {
+        formMessage.textContent =
+            "Previous applicant information retrieved. You can edit the details before submitting.";
     }
-
 }
 
-// 17. ACTIVATE APPLICANT AUTOCOMPLETE
-
 if (studentNameInput) {
-
-    loadPreviousApplicants();
-
     studentNameInput.addEventListener(
         "change",
         retrievePreviousApplicant
     );
-
 }
 
-// 18. CLEAR SAVED DRAFT
+
+// ============================================
+// 17. CLEAR SAVED DRAFT
+// ============================================
 
 if (clearDraftButton) {
-
-    clearDraftButton.addEventListener("click", function () {
-
-        const confirmClear = confirm(
-            "Are you sure you want to clear all current enrolment information and the saved draft?"
+    clearDraftButton.addEventListener("click", () => {
+        const confirmed = confirm(
+            "Are you sure you want to clear your saved enrolment information?"
         );
 
-        if (confirmClear) {
-
-            localStorage.removeItem(draftKey);
-
-            enrolmentForm.reset();
-
-            updateFeeSummary();
-
-            if (draftStatus) {
-
-                draftStatus.textContent =
-                    "Saved draft cleared. You can start a new application.";
-
-            }
-
-            if (formMessage) {
-                formMessage.textContent = "";
-            }
-
+        if (!confirmed) {
+            return;
         }
 
-    });
+        localStorage.removeItem(draftKey);
 
+        if (enrolmentForm) {
+            enrolmentForm.reset();
+        }
+
+        updateFeeSummary();
+
+        if (draftStatus) {
+            draftStatus.textContent = "Saved information has been cleared.";
+        }
+
+        if (formMessage) {
+            formMessage.textContent = "";
+        }
+    });
 }
 
-// 19. RESTORE SAVED DRAFT WHEN PAGE OPENS
+
+// ============================================
+// 18. RESTORE DRAFT WHEN PAGE LOADS
+// ============================================
 
 restoreEnrolmentDraft();
 
-// 20. SUBMIT ENROLMENT APPLICATION
+
+// ============================================
+// 19. SUBMIT ENROLMENT APPLICATION
+// ============================================
 
 if (enrolmentForm) {
-
-    enrolmentForm.addEventListener("submit", function (event) {
-
+    enrolmentForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        const studentName = studentNameInput.value.trim();
+        const name = studentNameInput?.value.trim() || "";
+        const email = studentEmailInput?.value.trim() || "";
+        const phone = studentPhoneInput?.value.trim() || "";
+        const learningGoals = learningGoalsInput?.value.trim() || "";
 
-        const studentEmail = studentEmailInput.value.trim();
+        const feeSummary = updateFeeSummary();
 
-        const studentPhone = studentPhoneInput.value.trim();
-
-        const learningGoals = learningGoalsInput.value.trim();
-
-        const selectedCourses = getSelectedCourses();
-
-        const selectedCurrency = currencyChoice.value;
-
-        const selectedPayment = paymentChoice.value;
-
-        // Validate required information
-
-        if (
-            !studentName ||
-            !studentEmail ||
-            selectedCourses.length === 0 ||
-            !selectedPayment
-        ) {
-
-            formMessage.textContent =
-                "Please provide your name, email, select at least one course and choose a payment option.";
-
+        if (!name || !email) {
+            if (formMessage) {
+                formMessage.textContent =
+                    "Please provide your name and email address.";
+            }
             return;
-
         }
 
-        // Calculate combined course fees
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (formMessage) {
+                formMessage.textContent =
+                    "Please enter a valid email address.";
+            }
+            return;
+        }
 
-        const totalNGN = selectedCourses.reduce(
-            (total, course) => total + course.fee,
-            0
-        );
+        if (feeSummary.selectedCourses.length === 0) {
+            if (formMessage) {
+                formMessage.textContent =
+                    "Please select at least one course.";
+            }
+            return;
+        }
 
-        const totalFee = selectedCurrency === "USD"
-            ? totalNGN / NGN_PER_USD
-            : totalNGN;
+        if (!feeSummary.payment) {
+            if (formMessage) {
+                formMessage.textContent =
+                    "Please select a payment option.";
+            }
+            return;
+        }
 
-        const firstPayment = selectedPayment === "full"
-            ? totalFee
-            : totalFee * 0.60;
+        const enrolmentRecord = {
+            name,
+            email,
+            phone,
+            courseIds: feeSummary.selectedCourses.map(course => course.id),
+            courseNames: feeSummary.selectedCourses.map(course => course.name),
 
-        const remainingBalance = selectedPayment === "full"
-            ? 0
-            : totalFee * 0.40;
-
-        // Create application record
-
-        const enrolment = {
-
-            name: studentName,
-
-            email: studentEmail,
-
-            phone: studentPhone,
-
-            courseIds: selectedCourses.map(course => course.id),
-
-            courseNames: selectedCourses.map(course => course.name),
-
-            courseDetails: selectedCourses.map(course => ({
-
+            courseDetails: feeSummary.selectedCourses.map(course => ({
                 name: course.name,
-
                 duration: course.duration,
-
                 feeNGN: course.fee
-
             })),
 
-            currency: selectedCurrency,
-
-            paymentOption: selectedPayment,
-
-            totalFee: Number(totalFee.toFixed(2)),
-
-            initialPayment: Number(firstPayment.toFixed(2)),
-
-            remainingBalance: Number(remainingBalance.toFixed(2)),
-
-            learningGoals: learningGoals,
-
-            date: new Date().toLocaleDateString()
-
+            currency: feeSummary.currency,
+            paymentOption: feeSummary.payment,
+            totalFee: feeSummary.totalFee,
+            totalNGN: feeSummary.totalNGN,
+            initialPayment: feeSummary.initialPayment,
+            remainingBalance: feeSummary.remainingBalance,
+            learningGoals,
+            date: new Date().toISOString()
         };
 
-        // Save application
-
         try {
+            const applications = getPreviousApplications();
 
-            const enrolments = getPreviousApplications();
-
-            enrolments.push(enrolment);
+            applications.push(enrolmentRecord);
 
             localStorage.setItem(
                 applicationsKey,
-                JSON.stringify(enrolments)
+                JSON.stringify(applications)
             );
 
+            // IMPORTANT: This is the same key used by the Thank You page.
             localStorage.setItem(
                 latestApplicationKey,
-                JSON.stringify(enrolment)
+                JSON.stringify(enrolmentRecord)
             );
-
-            // Remove unfinished draft after successful local saving
 
             localStorage.removeItem(draftKey);
 
-            // Update previous applicant suggestions
-
             loadPreviousApplicants();
 
-            formMessage.textContent =
-                `Thank you, ${studentName}! Your application for ${selectedCourses.length} course(s) has been recorded.`;
+            if (formMessage) {
+                formMessage.textContent =
+                    "Your application has been saved successfully.";
+            }
 
-            // Open the Thank You page
-
-            setTimeout(() => {
-
-                window.location.href = "thankyou.html";
-
-            }, 1500);
+            window.location.href = "thankyou.html";
 
         } catch (error) {
+            console.error("Unable to save application:", error);
 
-            formMessage.textContent =
-                "Your application could not be saved in this browser. Please try again.";
-
+            if (formMessage) {
+                formMessage.textContent =
+                    "Your application could not be saved. Please check your browser storage and try again.";
+            }
         }
-
     });
-
 }
 
 
-// ========================================
+// ============================================
 // 20. THANK YOU PAGE - APPLICATION SUMMARY
-// ========================================
+// ============================================
 
 const receiptCourses = document.querySelector("#receipt-courses");
 
 if (receiptCourses) {
-    const latestApplication = JSON.parse(
-        localStorage.getItem("skillBridgeLatestEnrolment")
-    );
-
     const receiptMessage = document.querySelector("#receipt-message");
+
+    let latestApplication = null;
+
+    try {
+        latestApplication = JSON.parse(
+            localStorage.getItem(latestApplicationKey)
+        );
+    } catch (error) {
+        console.error("Unable to read saved application:", error);
+    }
 
     if (latestApplication) {
         const currency = latestApplication.currency || "NGN";
-
-        function receiptCurrency(amount) {
-            return new Intl.NumberFormat(
-                currency === "USD" ? "en-US" : "en-NG",
-                {
-                    style: "currency",
-                    currency: currency
-                }
-            ).format(amount || 0);
-        }
 
         document.querySelector("#receipt-name").textContent =
             latestApplication.name || "";
@@ -730,36 +675,42 @@ if (receiptCourses) {
                 : "Full payment";
 
         document.querySelector("#receipt-total").textContent =
-            receiptCurrency(latestApplication.totalFee);
+            formatCurrency(latestApplication.totalFee, currency);
 
         document.querySelector("#receipt-initial").textContent =
-            receiptCurrency(latestApplication.initialPayment);
+            formatCurrency(latestApplication.initialPayment, currency);
 
         document.querySelector("#receipt-balance").textContent =
-            receiptCurrency(latestApplication.remainingBalance);
+            formatCurrency(latestApplication.remainingBalance, currency);
 
         const courseDetails = latestApplication.courseDetails || [];
 
         receiptCourses.innerHTML = courseDetails.length
             ? courseDetails.map(course => {
-                const courseFee = currency === "USD"
-                    ? course.feeNGN / NGN_PER_USD
-                    : course.feeNGN;
+                const courseFee = convertCurrency(
+                    course.feeNGN,
+                    currency
+                );
 
                 return `
                     <div class="receipt-course">
                         <h3>${course.name}</h3>
                         <p>Duration: ${course.duration}</p>
-                        <p>Course fee: ${receiptCurrency(courseFee)}</p>
+                        <p>Course fee: ${formatCurrency(courseFee, currency)}</p>
                     </div>
                 `;
             }).join("")
             : "<p>No course details were found.</p>";
 
-        receiptMessage.textContent =
-            "Your application summary is ready for review.";
+        if (receiptMessage) {
+            receiptMessage.textContent =
+                "Your application summary is ready for review.";
+        }
+
     } else {
-        receiptMessage.textContent =
-            "No saved application was found. Please complete the enrolment form first.";
+        if (receiptMessage) {
+            receiptMessage.textContent =
+                "No saved application was found. Please complete the enrolment form first.";
+        }
     }
 }
