@@ -8,6 +8,7 @@
     <meta name="author" content="Samson Yakubu">
     <title>Enrolment | SkillBridge Learning Academy</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/script.js" defer></script>
 </head>
 
 <body>
@@ -33,66 +34,195 @@
     </header>
 
     <main>
+
         <section class="enrolment-intro">
             <h2>Begin Your Learning Journey</h2>
+
             <p>Thank you for your interest in SkillBridge Learning Academy.</p>
-            <p>Complete the enrolment form below to tell us about yourself and the course you would like to study.</p>
+
+            <p>Complete the enrolment form below to tell us about yourself
+                and the courses you would like to study.</p>
+
+            <p>You may select one course or combine two or more courses.</p>
+
+            <p>Returning learners can retrieve their previous application
+                information by selecting their name from the suggestions.</p>
         </section>
 
         <section class="enrolment-form-section">
+
             <h2>Enrolment Form</h2>
-            <p>Please provide the following information to express your interest in a course.</p>
 
-            <form action="thankyou.html" method="get">
+            <p>Please provide the following information to express your
+                interest in our courses.</p>
+
+            <form id="enrolment-form">
+
+                <p id="draft-status" class="draft-status" aria-live="polite">
+                    Your progress will be saved automatically on this device.
+                </p>
+
+                <div class="draft-actions">
+                    <button type="button" id="clear-draft" class="clear-draft-button">
+                        Clear Form and Saved Draft
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+
+                    <input type="text" id="student-name" name="studentName" list="previous-applicants"
+                        autocomplete="off" placeholder="Start typing your name" required>
+
+                    <datalist id="previous-applicants"></datalist>
+
+                    <p class="form-note">
+                        Returning learners can start typing their name
+                        and select their previous details.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-email">Email Address</label>
+
+                    <input type="email" id="student-email" name="studentEmail" autocomplete="email" required>
+                </div>
+
+                <fieldset class="course-selection">
+
+                    <legend>Select Your Course(s)</legend>
+
+                    <p>You may select more than one course.</p>
+
+                    <div class="course-option">
+                        <input type="checkbox" id="course-excel" name="courseChoice" value="excel">
+
+                        <label for="course-excel">
+                            Microsoft Excel – ₦25,000 (4 weeks)
+                        </label>
+                    </div>
+
+                    <div class="course-option">
+                        <input type="checkbox" id="course-accounting" name="courseChoice" value="accounting">
+
+                        <label for="course-accounting">
+                            Accounting and Bookkeeping – ₦40,000 (6 weeks)
+                        </label>
+                    </div>
+
+                    <div class="course-option">
+                        <input type="checkbox" id="course-finance" name="courseChoice" value="finance">
+
+                        <label for="course-finance">
+                            Finance and Business Skills – ₦45,000 (6 weeks)
+                        </label>
+                    </div>
+
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="student-phone">Phone Number</label>
+
+                    <input type="tel" id="student-phone" name="studentPhone" autocomplete="tel">
+                </div>
+
+                <div class="form-group">
+                    <label for="currency-choice">Preferred Currency</label>
+
+                    <select id="currency-choice" name="currencyChoice" required>
+
+                        <option value="NGN">
+                            Nigerian Naira (NGN ₦)
+                        </option>
+
+                        <option value="USD">
+                            US Dollar (USD $)
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-choice">Preferred Payment Option</label>
+
+                    <select id="payment-choice" name="paymentChoice" required>
+
+                        <option value="">Select a payment option</option>
+
+                        <option value="full">Full Payment</option>
+
+                        <option value="instalments">
+                            Instalment Payment (60% + 40%)
+                        </option>
+
+                    </select>
+                </div>
+
+                <section class="fee-summary" aria-live="polite">
+
+                    <h3>Course Fee Summary</h3>
+
+                    <div id="fee-course">
+                        Select at least one course to view your fee.
+                    </div>
+
+                    <p id="fee-total">
+                        Combined course fee: Not yet available
+                    </p>
+
+                    <p id="fee-first-payment">
+                        Initial payment: Not yet available
+                    </p>
+
+                    <p id="fee-balance">
+                        Remaining balance: Not yet available
+                    </p>
+
+                    <p class="form-note">
+                        USD amounts are indicative conversions using the
+                        academy's reference exchange rate. The final payment
+                        amount will be confirmed by the academy.
+                    </p>
+
+                </section>
+
+                <div class="form-group">
+                    <label for="learning-goals">
+                        What Do You Hope to Learn?
+                    </label>
+
+                    <textarea id="learning-goals" name="learningGoals" rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">
+                        Submit My Application
+                    </button>
+                </div>
+
+                <p class="form-note">
+                    Submitting this form is an expression of interest and
+                    does not constitute admission or payment. Payment
+                    instructions will be provided after your application
+                    has been reviewed. Please do not submit sensitive
+                    personal or financial information.
+                </p>
+
+                <p id="form-message" aria-live="polite"></p>
+
             </form>
+
         </section>
-
-        <div class="form-group">
-            <label for="student-name">Full Name</label>
-            <input type="text" id="student-name" name="studentName" required>
-        </div>
-
-        <div class="form-group">
-            <label for="student-email">Email Address</label>
-            <input type="email" id="student-email" name="studentEmail" required>
-        </div>
-
-        <div class="form-group">
-            <label for="course-choice">Choose a Course</label>
-            <select id="course-choice" name="courseChoice" required>
-                <option value="">Select a course</option>
-                <option value="excel">Microsoft Excel</option>
-                <option value="accounting">Accounting and Bookkeeping</option>
-                <option value="finance">Finance and Business Skills</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="student-phone">Phone Number</label>
-            <input type="tel" id="student-phone" name="studentPhone">
-        </div>
-
-        <div class="form-group">
-            <label for="learning-goals">What Do You Hope to Learn?</label>
-            <textarea id="learning-goals" name="learningGoals" rows="5"></textarea>
-        </div>
-
-        <div class="form-group">
-            <button type="submit">Begin My Learning Journey</button>
-        </div>
-
-        <p class="form-note">
-            Your information is provided for this learning enquiry.
-            Please do not submit sensitive personal or financial information.
-        </p>
 
     </main>
 
     <footer>
+
         <div class="footer-content">
             <h2>SkillBridge Learning Academy</h2>
             <p>Practical Skills. Better Opportunities.</p>
-            <p>Helping learners build practical skills for education, work and business.</p>
+            <p>Helping learners build practical skills for education,
+                work and business.</p>
         </div>
 
         <div class="footer-links">
@@ -103,8 +233,10 @@
         </div>
 
         <p class="copyright">
-            &copy; <span id="current-year"></span> SkillBridge Learning Academy
+            &copy; <span id="current-year"></span>
+            SkillBridge Learning Academy
         </p>
+
     </footer>
 
 </body>
